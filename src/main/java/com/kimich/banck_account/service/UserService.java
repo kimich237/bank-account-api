@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import com.kimich.banck_account.dto.UserRequestDTO;
 import com.kimich.banck_account.dto.UserResponseDTO;
 import com.kimich.banck_account.entity.User;
+import com.kimich.banck_account.exceptions.NotFoundApiException;
 import com.kimich.banck_account.mappers.UserMapper;
 import com.kimich.banck_account.repository.UserRepository;
 
@@ -36,9 +37,7 @@ public class UserService {
 
     public UserResponseDTO createUser(UserRequestDTO req){
 
-        UserResponseDTO userResponse = new UserResponseDTO();
-
-        User user = userMapper.toEntity(req);
+     User user = userMapper.toEntity(req);
         User Newuser = userRepository.save(user);
         return userMapper.toResponse(Newuser);
          
@@ -48,13 +47,16 @@ public class UserService {
     
 
     public void deleteUser (Long id){
-        userRepository.deleteById(id);
+
+     userRepository.findById(id).orElseThrow(()-> new NotFoundApiException("CATHEGORY", "id",id));
+     userRepository.deleteById(id);
+
     }
 
 
 
     public UserResponseDTO getUserDetails(Long id){
-     User userDB = userRepository.findById(id).orElse(null);
+     User userDB = userRepository.findById(id).orElseThrow(()->new NotFoundApiException ("CATHEGORY", "id", id));
         return userMapper.toResponse(userDB);
     }
 
@@ -63,21 +65,10 @@ public class UserService {
      
     public UserResponseDTO updateUser (UserRequestDTO reqUp, Long id){
 
-        User user = userRepository.findById(id).orElse(null);
-        user.setFirstName(reqUp.firstName());
-        user.setLastName(reqUp.lastName());
-        user.setEmail(reqUp.email());
-        user.setPassword(reqUp.password());
-        
-        UserResponseDTO userResponse = new UserResponseDTO();
-
-     userResponse.setFirstName(user.getFirstName());
-     userResponse.setLastName(user.getLastName());
-     userResponse.setEmail(user.getEmail());
-     userResponse.setCreateAt(user.getCreateAt());
-     userResponse.setUpdateAt(user.getUpdateAt());
-
-     return userResponse;
+        User user = userRepository.findById(id).orElseThrow(()-> new NotFoundApiException ("CATHEGORY", "id", id));
+       User usermapper = userMapper.toEntity(reqUp);
+        User userS = userRepository.save(usermapper);
+     return userMapper.toResponse(userS);
 
     } 
 
