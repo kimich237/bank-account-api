@@ -12,7 +12,6 @@ import com.kimich.banck_account.dto.AccountRequestDTO;
 import com.kimich.banck_account.dto.AccountResponseDTO;
 import com.kimich.banck_account.service.AccountService;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 
 
@@ -28,19 +27,13 @@ public class AccountController {
         this.accountService = accountService ;
     }
 
-
-   
-   public String getMethodName(@RequestParam String param) {
-       return new String();
-   }
    
    @GetMapping
     List <AccountResponseDTO> getAllAccount(){
-        
+
         return accountService.getAllAccount();
         
     }
-
 
 
     @GetMapping("/{id}")
@@ -48,8 +41,6 @@ public class AccountController {
         return accountService.getAccountById(id);
 
     }
-
-
 
 
     @PostMapping

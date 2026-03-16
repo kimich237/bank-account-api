@@ -28,7 +28,6 @@ public class AccountMapper {
 
     public AccountResponseDTO toAccountDTO(Account ent){
 String fullname = ent.getUser().getFirstName()+" "+ent.getUser().getLastName();
-     ;
       AccountResponseDTO  accountResponseDTO = new AccountResponseDTO( 
         ent.getId(),
         ent.getNumber(),

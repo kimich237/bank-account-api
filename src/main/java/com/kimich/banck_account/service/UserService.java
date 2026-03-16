@@ -3,6 +3,8 @@ package com.kimich.banck_account.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
+import com.kimich.banck_account.Utils.AppConstants;
 import com.kimich.banck_account.dto.UserRequestDTO;
 import com.kimich.banck_account.dto.UserResponseDTO;
 import com.kimich.banck_account.entity.User;
@@ -48,15 +50,14 @@ public class UserService {
 
     public void deleteUser (Long id){
 
-     userRepository.findById(id).orElseThrow(()-> new NotFoundApiException("CATHEGORY", "id",id));
+     userRepository.findById(id).orElseThrow(()-> new  NotFoundApiException(AppConstants.CATHEGORIE, AppConstants.ID,id));
      userRepository.deleteById(id);
-
     }
 
 
 
     public UserResponseDTO getUserDetails(Long id){
-     User userDB = userRepository.findById(id).orElseThrow(()->new NotFoundApiException ("CATHEGORY", "id", id));
+     User userDB = userRepository.findById(id).orElseThrow(()->new  NotFoundApiException(AppConstants.CATHEGORIE, AppConstants.ID,id));
         return userMapper.toResponse(userDB);
     }
 
@@ -65,14 +66,27 @@ public class UserService {
      
     public UserResponseDTO updateUser (UserRequestDTO reqUp, Long id){
 
-        User user = userRepository.findById(id).orElseThrow(()-> new NotFoundApiException ("CATHEGORY", "id", id));
-       User usermapper = userMapper.toEntity(reqUp);
-        User userS = userRepository.save(usermapper);
-     return userMapper.toResponse(userS);
+        User user = userRepository.findById(id).orElseThrow(()-> new  NotFoundApiException(AppConstants.CATHEGORIE, AppConstants.ID,id));
+        user.setFirstName(reqUp.firstName());
+        user.setLastName(reqUp.lastName());
+        user.setEmail(reqUp.email());
+        user.setPassword(reqUp.password());
+        userRepository.save(user);
+     return userMapper.toResponse(user);
 
     } 
 
 
+     public UserResponseDTO updatePatchUser (UserRequestDTO reqUp, Long id){
 
+        User user = userRepository.findById(id).orElseThrow(()-> new  NotFoundApiException(AppConstants.CATHEGORIE, AppConstants.ID,id));
+        user.setFirstName(reqUp.firstName());
+        user.setLastName(reqUp.lastName());
+        user.setEmail(reqUp.email());
+        user.setPassword(reqUp.password());
+        userRepository.save(user);
+     return userMapper.toResponse(user);
 
-}
+     }
+
+    }

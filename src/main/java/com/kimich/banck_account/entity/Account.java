@@ -34,6 +34,7 @@ public class Account {
 
     @Enumerated(EnumType.STRING)
     private AccountType type;
+    
     private double balance;
     
     @ManyToOne(fetch = FetchType.LAZY)

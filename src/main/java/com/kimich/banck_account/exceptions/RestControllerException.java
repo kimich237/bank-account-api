@@ -13,7 +13,8 @@ public class RestControllerException {
     @ExceptionHandler(NotFoundApiException.class)
     public ResponseEntity<ErrorApiResponse> handleException(NotFoundApiException ex ){    
         var err = new ErrorApiResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value(), Instant.now()); 
-        return new ResponseEntity<>(err, HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(err,HttpStatus.NOT_FOUND);
     }
  
 }
+
